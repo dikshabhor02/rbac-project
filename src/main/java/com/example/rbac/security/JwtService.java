@@ -2,6 +2,8 @@ package com.example.rbac.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +13,12 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY =
-            "myjwtsecretkeymyjwtsecretkeymyjwtsecretkey";
+    @Value("${jwt.secret}")
+    private String SECRET_KEY;
+
+
+//    private static final String SECRET_KEY =
+//            "myjwtsecretkeymyjwtsecretkeymyjwtsecretkey";
 
     private static final long EXPIRATION = 1000 * 60 * 60; // 1 hour
 
